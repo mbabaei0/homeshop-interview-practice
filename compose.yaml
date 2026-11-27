@@ -1,0 +1,32 @@
+# Local infrastructure for development. The app itself runs on your machine
+# with `npm run dev`; only the database runs in Docker.
+#
+#   docker compose up -d        start Postgres in the background
+#   docker compose ps           check it is "healthy"
+#   docker compose logs -f db   follow the database logs
+#   docker compose down         stop it (data is kept in the volume)
+#   docker compose down -v      stop it AND delete the data (re-runs the seed on next up)
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: homeshop-db
+    environment:
+      POSTGRES_USER: homeshop
+      POSTGRES_PASSWORD: homeshop
+      POSTGRES_DB: homeshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Every .sql file in here runs once, in alphabetical order, the first
+      # time the container starts with an empty data volume.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homeshop -d homeshop"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:

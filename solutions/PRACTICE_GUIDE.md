@@ -1,6 +1,6 @@
 # How to practise with this repo
 
-The real interview: **90 minutes**. A repo you've never seen is shared at the start. It's React + TypeScript on the front end and Node + TypeScript on the back end. You'll get Git, Node 22.13+ and npm, and your own editor.
+The real interview: **90 minutes**. A repo you've never seen is shared at the start. It's React + TypeScript on the front end and Node + TypeScript on the back end. You'll get Git, Node 22.13+ and npm, and your own editor. This practice repo also needs Docker, for the database.
 
 | Time   | Phase                      | What they're looking for                                     |
 | ------ | -------------------------- | ------------------------------------------------------------ |
@@ -21,9 +21,9 @@ You don't have to finish everything. They want to see your process.
    To start over later: `git stash -u` or `git reset --hard baseline-commit`.
 2. Set a 90-minute timer, and ideally ask a friend to play the interviewer.
 3. **First 20 min.** Follow the "Setup & walkthrough" checklist below. Don't open `TASKS.md` yet.
-4. **Next 55 min.** Open [TASKS.md](TASKS.md). Do one feature, then work through bugs.
+4. **Next 55 min.** Open [TASKS.md](../TASKS.md). Do one feature, then work through bugs.
 5. **Last 15 min.** Explain your changes out loud, as if presenting them.
-6. Afterwards, compare your work with [solutions/INTERVIEWER_NOTES.md](solutions/INTERVIEWER_NOTES.md).
+6. Afterwards, compare your work with [INTERVIEWER_NOTES.md](INTERVIEWER_NOTES.md).
 
 ---
 
@@ -31,10 +31,13 @@ You don't have to finish everything. They want to see your process.
 
 Say what you're doing out loud. Interviewers like hearing *"I'm checking the README first…"*
 
-- [ ] `node -v` (22.13 or later?), then `npm install`, then `npm run dev`
+- [ ] `node -v` (22.13 or later?) and `docker compose version`
+- [ ] Start the infrastructure: `docker compose up -d`, then `docker compose ps` until it says healthy (SETUP-2)
+- [ ] `cp server/.env.example server/.env`, `npm install`, `npm run dev`
+- [ ] `curl localhost:3001/api/health` should report `"database":"up"`
 - [ ] Read the README and `package.json` scripts first: they tell you how the project is meant to be used
 - [ ] Open the app and click around: search, filter, paginate, add to cart
-- [ ] If the app doesn't load data, that's expected: it's **SETUP-1** in [TASKS.md](TASKS.md). Treat fixing it as part of setup
+- [ ] If the app doesn't load data, that's expected: it's **SETUP-1** in [TASKS.md](../TASKS.md). Treat fixing it as part of setup
 - [ ] Open DevTools → **Network** tab. Watch the requests the app makes
 - [ ] Trace one request end to end:
       `Filters.tsx` → `App.tsx` state → `useProducts` → `api.ts` → `routes/products.ts` → `productService.ts`

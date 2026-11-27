@@ -38,3 +38,11 @@ export interface CartItem {
 export interface Cart {
   items: CartItem[];
 }
+
+export interface Store {
+  id: number;
+  name: string;
+  city: string;
+  address: string;
+  openingHours: string;
+}

@@ -21,6 +21,16 @@ Acceptance criteria
 - The client code keeps using relative `/api/...` URLs (no hard-coded `localhost:3001` in `api.ts`).
 - Be ready to explain **why** it fails, and why your fix is the right one for local development.
 
+### SETUP-2: Run the infrastructure and connect to it
+> The "Our stores" box in the sidebar is the only part of the app that reads from a real database (Postgres).
+> Get the database running locally with Docker Compose and the API connected to it.
+
+Acceptance criteria
+- `docker compose ps` shows the `db` service as **healthy**.
+- `curl http://localhost:3001/api/health` returns `"database": "up"`.
+- The "Our stores" box lists 4 stores.
+- Be ready to explain: what runs in Docker vs. on your machine, how the API finds the database, and where the store data comes from.
+
 ---
 
 ## Part 1: Feature (pick one)

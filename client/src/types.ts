@@ -41,3 +41,11 @@ export interface ProductFilters {
   category: Category | "";
   page: number;
 }
+
+export interface Store {
+  id: number;
+  name: string;
+  city: string;
+  address: string;
+  openingHours: string;
+}

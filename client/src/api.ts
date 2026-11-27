@@ -1,4 +1,4 @@
-import type { Cart, CategorySummary, Paginated, Product, ProductFilters } from "./types";
+import type { Cart, CategorySummary, Paginated, Product, ProductFilters, Store } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -34,6 +34,10 @@ export function fetchProducts(filters: ProductFilters, limit = 8): Promise<Pagin
 
 export function fetchCategories(): Promise<CategorySummary[]> {
   return request("/categories");
+}
+
+export function fetchStores(): Promise<Store[]> {
+  return request("/stores");
 }
 
 export function fetchCart(): Promise<Cart> {

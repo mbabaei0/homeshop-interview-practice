@@ -5,6 +5,7 @@ import { Filters } from "./components/Filters";
 import { Header } from "./components/Header";
 import { Pagination } from "./components/Pagination";
 import { ProductGrid } from "./components/ProductGrid";
+import { StoreList } from "./components/StoreList";
 import { useCart } from "./hooks/useCart";
 import { useDebounce } from "./hooks/useDebounce";
 import { useProducts } from "./hooks/useProducts";
@@ -59,7 +60,10 @@ export function App() {
           ) : null}
         </main>
 
-        <CartPanel items={cart.items} onQuantityChange={updateQuantity} />
+        <div className="sidebar">
+          <CartPanel items={cart.items} onQuantityChange={updateQuantity} />
+          <StoreList />
+        </div>
       </div>
     </>
   );
