@@ -34,6 +34,7 @@ Say what you're doing out loud. Interviewers like hearing *"I'm checking the REA
 - [ ] `node -v` (22.13 or later?), then `npm install`, then `npm run dev`
 - [ ] Read the README and `package.json` scripts first: they tell you how the project is meant to be used
 - [ ] Open the app and click around: search, filter, paginate, add to cart
+- [ ] If the app doesn't load data, that's expected: it's **SETUP-1** in [TASKS.md](TASKS.md). Treat fixing it as part of setup
 - [ ] Open DevTools → **Network** tab. Watch the requests the app makes
 - [ ] Trace one request end to end:
       `Filters.tsx` → `App.tsx` state → `useProducts` → `api.ts` → `routes/products.ts` → `productService.ts`

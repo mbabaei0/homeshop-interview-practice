@@ -7,6 +7,22 @@ Suggested timing (55 min): one feature, then as many bug reports as you have tim
 
 ---
 
+## Part 0: Get it running (setup phase)
+
+### SETUP-1: The catalogue doesn't load in development
+> "I cloned the repo, ran `npm install` and `npm run dev`. Both servers start with no errors, but the page says:
+> **Could not load products: Unexpected token '<', "<!doctype "... is not valid JSON**.
+> If I `curl http://localhost:3001/api/products` I get JSON back fine."
+>
+> *Reported by: New developer on the team*
+
+Acceptance criteria
+- With `npm run dev`, the catalogue, categories and cart load at http://localhost:5173.
+- The client code keeps using relative `/api/...` URLs (no hard-coded `localhost:3001` in `api.ts`).
+- Be ready to explain **why** it fails, and why your fix is the right one for local development.
+
+---
+
 ## Part 1: Feature (pick one)
 
 ### FEAT-1: Remove an item from the cart *(frontend)*

@@ -6,6 +6,7 @@
 
 | Bug     | Layer    | File                                         | Root cause                                         |
 | ------- | -------- | -------------------------------------------- | -------------------------------------------------- |
+| SETUP-1 | Dev config | `client/vite.config.ts`                   | No dev proxy: `/api/*` hits Vite and returns `index.html` ([full write-up](SETUP-1_PROXY.md)) |
 | BUG-101 | Backend  | `server/src/services/productService.ts`      | 1-based `page` used as a 0-based index             |
 | BUG-102 | Backend  | `server/src/services/productService.ts`      | Case-sensitive `includes`                          |
 | BUG-103 | Backend (+ frontend UX) | `server/src/services/cartStore.ts`, `client/src/hooks/useCart.ts` | `>=` instead of `>` in stock check; UI swallows the 409 |

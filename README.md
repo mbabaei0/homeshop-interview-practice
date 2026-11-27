@@ -56,8 +56,15 @@ You can also run a single workspace, e.g. `npm run dev -w server` or `npm run te
         └── utils/             cart maths, price formatting
 ```
 
-The Vite dev server proxies `/api/*` to `http://localhost:3001`, so the browser only ever talks to `:5173`.
-The API port can be changed with the `API_PORT` environment variable (remember to update the proxy in `client/vite.config.ts`).
+In development there are two servers:
+
+| What           | URL                     | Started by                 |
+| -------------- | ----------------------- | -------------------------- |
+| Web app (Vite) | http://localhost:5173   | `npm run dev -w client`    |
+| API (Express)  | http://localhost:3001   | `npm run dev -w server`    |
+
+The client calls the API with relative URLs (`/api/...`, see `client/src/api.ts`).
+The API port can be changed with the `API_PORT` environment variable.
 
 ## API
 

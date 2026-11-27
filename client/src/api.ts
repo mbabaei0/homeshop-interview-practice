@@ -16,13 +16,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
 
-  const body = await res.json().catch(() => null);
-
   if (!res.ok) {
+    const body = await res.json().catch(() => null);
     throw new ApiError(res.status, body?.error ?? `Request failed with ${res.status}`);
   }
 
-  return body as T;
+  return (await res.json()) as T;
 }
 
 export function fetchProducts(filters: ProductFilters, limit = 8): Promise<Paginated<Product>> {
