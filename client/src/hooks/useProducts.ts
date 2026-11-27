@@ -14,26 +14,13 @@ export function useProducts({ search, category, page }: ProductFilters): UseProd
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Ignore responses that arrive after the filters have changed again.
-    let cancelled = false;
-
     setLoading(true);
     setError(null);
 
     fetchProducts({ search, category, page })
-      .then((result) => {
-        if (!cancelled) setData(result);
-      })
-      .catch((err: Error) => {
-        if (!cancelled) setError(err.message);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+      .then((result) => setData(result))
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setLoading(false));
   }, [search, category, page]);
 
   return { data, loading, error };

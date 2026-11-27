@@ -13,6 +13,7 @@
 | BUG-103 | Backend (+ frontend UX) | `server/src/services/cartStore.ts`, `client/src/hooks/useCart.ts` | `>=` instead of `>` in stock check; UI swallows the 409 |
 | BUG-104 | Frontend | `client/src/utils/cart.ts`                   | Total ignores `quantity`                           |
 | BUG-105 | Frontend | `client/src/App.tsx`                         | Category change doesn't reset `page` to 1          |
+| BUG-106 | Frontend | `client/src/hooks/useProducts.ts`            | Race condition: a slower, older response overwrites a newer one ([full write-up](BUG-106_RACE_CONDITION.md)) |
 
 Why these are good interview bugs: **the existing tests all pass.** Each bug sits just outside what the tests cover, so the candidate has to write the test that catches it.
 
@@ -117,7 +118,7 @@ Client: add `sort` to `ProductFilters`, `fetchProducts` and `useProducts` deps, 
 - Typing a quantity above stock silently fails (409 swallowed) and the input snaps back.
 - Client and server `types.ts` are duplicated: suggest a shared package or generated types.
 - One global cart shared by everyone: no sessions.
-- `useProducts` has no request cancellation (`AbortController`), only an ignore flag.
+- The cart quantity input has the same race as BUG-106: every keystroke sends a PATCH, and responses can apply out of order.
 - No loading indicator when changing pages (only on first load).
 - Category labels and icons are hard-coded in the client and can drift from the server's list.
 

@@ -1,6 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
+import { isLatencySimulationEnabled, searchLatencyMs } from "../src/services/searchLatency.js";
 
 describe("GET /api/products", () => {
   const app = createApp();
@@ -57,5 +58,19 @@ describe("GET /api/products/:id", () => {
   it("returns 404 for an unknown product", async () => {
     const res = await request(app).get("/api/products/999");
     expect(res.status).toBe(404);
+  });
+});
+
+describe("searchLatencyMs", () => {
+  it("is slower for broad searches than specific ones", () => {
+    expect(searchLatencyMs("")).toBe(0);
+    expect(searchLatencyMs("s")).toBeGreaterThan(searchLatencyMs("sofa"));
+    expect(searchLatencyMs("a very specific search")).toBe(150);
+  });
+
+  it("is disabled in tests and by SIMULATE_LATENCY=false", () => {
+    expect(isLatencySimulationEnabled({ NODE_ENV: "test" })).toBe(false);
+    expect(isLatencySimulationEnabled({ SIMULATE_LATENCY: "false" })).toBe(false);
+    expect(isLatencySimulationEnabled({})).toBe(true);
   });
 });

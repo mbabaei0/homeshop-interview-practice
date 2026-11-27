@@ -125,6 +125,8 @@ Stores are the only data read from Postgres.
 
 Errors come back as `{ "error": "message" }` with a 4xx/5xx status.
 
+To behave like production, the API **simulates search latency**: broad (short) search terms respond more slowly than specific ones, for example `s` takes about 1.2 s and `sofa` about 0.3 s (`server/src/services/searchLatency.ts`). Turn it off with `SIMULATE_LATENCY=false` in `server/.env`. It's always off in tests.
+
 Try it from a terminal:
 
 ```bash

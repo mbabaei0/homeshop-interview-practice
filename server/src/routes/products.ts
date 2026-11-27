@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { HttpError } from "../middleware/errorHandler.js";
 import { findProduct, listProducts } from "../services/productService.js";
+import { simulateSearchLatency } from "../services/searchLatency.js";
 import type { Product } from "../types.js";
 import { isCategory, parsePositiveInt } from "../validation.js";
 
@@ -13,7 +14,7 @@ export function createProductsRouter(products: Product[]) {
   /**
    * GET /api/products?search=&category=&page=1&limit=8
    */
-  router.get("/", (req, res) => {
+  router.get("/", async (req, res) => {
     const { search, category } = req.query;
 
     if (category !== undefined && category !== "" && !isCategory(category)) {
@@ -22,6 +23,8 @@ export function createProductsRouter(products: Product[]) {
 
     const page = parsePositiveInt(req.query.page, "page", 1);
     const limit = Math.min(parsePositiveInt(req.query.limit, "limit", DEFAULT_LIMIT), MAX_LIMIT);
+
+    await simulateSearchLatency(typeof search === "string" ? search : undefined);
 
     const result = listProducts(products, {
       search: typeof search === "string" ? search : undefined,

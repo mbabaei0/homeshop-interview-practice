@@ -86,6 +86,11 @@ These were reported by customers and the support team. Some are frontend bugs, s
 >
 > *Reported by: Customer*
 
+### BUG-106: Search results don't match what I typed
+> "I typed **sofa** into the search box and the page listed *everything*: lamps, bowls, beds. The count said 20-something products. The search box still says *sofa*. If I type a letter and delete it again, it fixes itself. It doesn't happen every time; it seems to happen more when I type, pause for a moment, and then keep typing."
+>
+> *Reported by: Customer (on a slow mobile connection)*
+
 ---
 
 ## Part 3: Wrap-up discussion (15 min)
